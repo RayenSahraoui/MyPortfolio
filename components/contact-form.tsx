@@ -1,0 +1,67 @@
+'use client'
+import { useRef, useState, type FormEvent } from 'react'
+import { checkMessage, type FieldName, type Problems } from '@/lib/contact'
+import type { Lang } from '@/content/types'
+import { track } from './analytics'
+
+const text = {
+  fr: { name: 'Votre nom', email: 'Votre e-mail', message: 'Votre message', send: 'Envoyer', sending: 'Envoi en cours…', ok: 'Message envoyé. Merci, je vous réponds par e-mail.', fail: "Le message n'est pas parti. Écrivez-moi directement à l'adresse ci-contre.",
+    name_missing: 'Indiquez votre nom.', email_invalid: 'Vérifiez votre adresse, par exemple prenom@entreprise.fr.', message_short: 'Écrivez au moins 20 caractères.', message_long: 'Le message dépasse 5 000 caractères.' },
+  en: { name: 'Your name', email: 'Your email', message: 'Your message', send: 'Send', sending: 'Sending…', ok: 'Message sent. Thank you, I will reply by email.', fail: 'The message was not sent. Please write to the address shown here.',
+    name_missing: 'Enter your name.', email_invalid: 'Check your address, for example name@company.com.', message_short: 'Write at least 20 characters.', message_long: 'The message is longer than 5,000 characters.' },
+}
+
+export function ContactForm({ lang }: { lang: Lang }) {
+  const t = text[lang]
+  const opened = useRef(0)
+  const [state, setState] = useState<'idle' | 'sending' | 'ok' | 'fail'>('idle')
+  const [problems, setProblems] = useState<Problems>({})
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const data = new FormData(form)
+    const value = (key: string) => String(data.get(key) ?? '')
+    const message = { name: value('name'), email: value('email'), message: value('message') }
+    const found = checkMessage(message)
+    setProblems(found)
+    const first = Object.keys(found)[0]
+    if (first) return (form.elements.namedItem(first) as HTMLElement | null)?.focus()
+    setState('sending')
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...message, website: value('website'), seconds: (Date.now() - opened.current) / 1000 }),
+      })
+      if (!response.ok) throw new Error(String(response.status))
+      form.reset()
+      setState('ok')
+      track('contact_sent')
+    } catch {
+      setState('fail')
+    }
+  }
+
+  const field = (name: FieldName, input: 'text' | 'email' | 'area', autoComplete: string) => {
+    const problem = problems[name]
+    const shared = { id: `f-${name}`, name, autoComplete, required: true, 'aria-invalid': Boolean(problem), 'aria-describedby': problem ? `p-${name}` : undefined }
+    return (
+      <div className="field">
+        <label htmlFor={shared.id}>{t[name]}</label>
+        {input === 'area' ? <textarea rows={6} {...shared} /> : <input type={input} {...shared} />}
+        {problem && <p id={`p-${name}`}>{t[problem]}</p>}
+      </div>
+    )
+  }
+
+  return (
+    <form className="grid gap-5" onSubmit={submit} onFocus={() => { opened.current ||= Date.now() }} noValidate>
+      {field('name', 'text', 'name')}
+      {field('email', 'email', 'email')}
+      {field('message', 'area', 'off')}
+      <div className="trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+      <div><button className="btn warm" type="submit" disabled={state === 'sending'}>{state === 'sending' ? t.sending : t.send}</button></div>
+      <p role="status" className="font-semibold">{state === 'ok' ? t.ok : state === 'fail' ? t.fail : ''}</p>
+    </form>
+  )
+}
