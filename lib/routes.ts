@@ -2,9 +2,8 @@ import { articles } from '@/content/profile'
 import { projects } from '@/content/projects'
 import type { Lang, T } from '@/content/types'
 
-/** Vercel gives the public address by itself; NEXT_PUBLIC_SITE_URL is only for a personal domain. */
-const onVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (onVercel ? `https://${onVercel}` : 'https://rayensahraoui.vercel.app')).replace(/\/$/, '')
+/** The public address, used by search engines and shared links. */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://rayensahraoui.com').replace(/\/$/, '')
 
 export type View = 'home' | 'projects' | 'expertise' | 'journey' | 'about' | 'contact' | 'privacy' | 'articles' | 'study' | 'article'
 export type Route = { view: View; path: T; title: T; description: T; id?: string }

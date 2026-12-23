@@ -41,7 +41,7 @@ Tout le texte est dans `content/`, en français et en anglais côte à côte. Il
 
 | Variable | Rôle | Si elle est vide |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Adresse publique, seulement avec un nom de domaine personnel | L'adresse donnée par Vercel |
+| `NEXT_PUBLIC_SITE_URL` | Adresse publique, seulement si elle change | `https://rayensahraoui.com` |
 | `RESEND_API_KEY` | Envoi des messages du formulaire (resend.com) | Le formulaire est masqué, l'e-mail reste affiché |
 | `CONTACT_FROM`, `CONTACT_TO` | Expéditeur et destinataire | Valeurs par défaut du code |
 | `NEXT_PUBLIC_GA_ID` | Google Analytics 4 | Aucune mesure, aucun bandeau |
@@ -57,7 +57,6 @@ Déjà en place : titre et description par page, adresses canoniques, liens entr
 
 À faire après la mise en ligne :
 
-- [ ] Avec un domaine personnel, renseigner `NEXT_PUBLIC_SITE_URL`
 - [ ] Ajouter le site dans Google Search Console et y envoyer `/sitemap.xml`
 - [ ] Tester une page projet avec le test des résultats enrichis de Google
 - [ ] Mettre l'adresse du site sur LinkedIn, GitHub et le CV

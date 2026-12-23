@@ -69,7 +69,7 @@ export function Home({ lang }: Props) {
   return (
     <Page route={home} lang={lang}>
       <div className="sky">
-        <div className="wrap front grid items-center gap-x-8 gap-y-6 pt-2 pb-4 md:grid-cols-[minmax(0,1fr)_auto] md:pt-1 md:pb-0">
+        <div className="home wrap front grid items-center gap-x-8 gap-y-6 pt-2 pb-4 md:grid-cols-[minmax(0,1fr)_auto] md:pt-1 md:pb-0">
           <Portrait lang={lang} className="w-[168px] md:order-last md:w-[clamp(250px,23vw,300px)] lg:mr-[135px]" />
           <div>
             <h1>{profile.name}</h1>
@@ -303,13 +303,14 @@ export function Contact({ route, lang }: Props) {
       <Hero tone="night" crop="paris" title={t('Parlons de la suite', "Let's talk about what's next")}>
         <p className="lead mt-5">{sentence(profile.availability[lang])}</p>
       </Hero>
-      <div className={`wrap band grid gap-14 ${form ? 'md:grid-cols-2 md:gap-20' : ''}`}>
+      <div className={`wrap band grid items-center gap-14 ${form ? 'md:grid-cols-2 md:gap-20' : 'md:grid-cols-[minmax(0,1fr)_auto]'}`}>
         <section><h2>{t('Écrivez-moi', 'Write to me')}</h2>
           <p className="mt-5"><a className="font-title text-[clamp(20px,2.4vw,30px)] font-bold [overflow-wrap:anywhere]" href={`mailto:${profile.email}`} data-track="email">{profile.email}</a></p>
           <p className="mt-5 max-w-[46ch]">{t('Un poste en data ou en IA, une question sur un projet, un entretien à fixer : dites-moi simplement ce qui vous amène.', 'A data or AI role, a question about a project, an interview to schedule: just tell me what brings you here.')}</p>
           <p className="mt-7 flex flex-wrap gap-3"><a className="btn plain" href={profile.linkedin} data-track="linkedin">LinkedIn</a><a className="btn plain" href={profile.github} data-track="github">GitHub</a><a className="btn plain" href={`/cv-rayen-sahraoui-${lang}.pdf`} data-track="cv">CV (PDF)</a></p>
         </section>
-        {form && <section aria-label={t('Formulaire de contact', 'Contact form')}><ContactForm lang={lang} /></section>}
+        {form ? <section aria-label={t('Formulaire de contact', 'Contact form')}><ContactForm lang={lang} /></section>
+          : <Portrait lang={lang} className="w-[200px] md:mr-[8vw] md:w-[300px]" />}
       </div>
     </Page>
   )
