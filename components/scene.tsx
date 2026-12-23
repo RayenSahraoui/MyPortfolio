@@ -16,9 +16,9 @@ export function Strip({ crop }: { crop: keyof typeof crops }) {
   )
 }
 
-/** On a computer, Rayen waves from the quay where the bridge reaches Paris. On a smaller screen he stands next to his name. */
+/** On a computer, Rayen waves from the bridge between Tunis and Paris. On a phone he stands next to his name. */
 export function Panorama({ label }: { label: string }) {
-  return <svg className="pano-svg" viewBox="0 44 1440 402" role="img" aria-label={label} dangerouslySetInnerHTML={{ __html: `${panorama(true, 1010)}<g class="walker" transform="translate(858 -62.500) scale(0.2560)">${avatar('bridge')}</g>` }} />
+  return <svg className="pano-svg" viewBox="0 44 1440 402" role="img" aria-label={label} dangerouslySetInnerHTML={{ __html: `${panorama(true, 1010)}<g class="walker" transform="translate(648 104) scale(0.4525)">${avatar}</g>` }} />
 }
 
 export function Picture({ name }: { name: Art }) {

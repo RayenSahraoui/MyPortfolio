@@ -21,7 +21,7 @@ const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`)
 function Portrait({ lang, className }: { lang: Lang; className: string }) {
   return (
     <svg viewBox={avatarBox} role="img" aria-label={say(lang)('Rayen Sahraoui dessiné en pied, qui salue de la main', 'Rayen Sahraoui drawn full length, waving hello')}
-      className={`portrait ${className}`} dangerouslySetInnerHTML={{ __html: avatar('portrait') }} />
+      className={`portrait ${className}`} dangerouslySetInnerHTML={{ __html: avatar }} />
   )
 }
 
@@ -74,7 +74,7 @@ export function Home({ lang }: Props) {
       <div className="sky">
         <div className="home wrap front grid items-center gap-x-8 gap-y-6 pt-2 pb-4 md:pt-1 md:pb-0">
           <div>
-            <Portrait lang={lang} className="float-right ml-3 w-[clamp(100px,32vw,128px)] md:w-[210px] lg:hidden" />
+            <Portrait lang={lang} className="float-right ml-3 w-[104px] md:hidden" />
             <h1>{profile.name}</h1>
             <p className="mt-4 font-title text-[clamp(20px,2vw,26px)] font-bold">{profile.job}, Paris</p>
             <p className="lead mt-1">{profile.promise[lang]}</p>
@@ -90,7 +90,7 @@ export function Home({ lang }: Props) {
         {/* The tram drives to the stop being pointed at. */}
         <style>{stations.map((_, i) => `.pano:has(a[data-i="${i}"]:is(:hover,:focus-visible)){--at:${stopX[i]}}`).join('')}</style>
         <div>
-          <Panorama label={t('Panorama illustré : maisons blanches de Tunis à gauche, Rayen qui salue au bout du pont qui traverse la mer, puis les toits de Paris à droite', 'Illustrated panorama: the white houses of Tunis on the left, Rayen waving at the end of the bridge over the sea, then the rooftops of Paris on the right')} />
+          <Panorama label={t('Panorama illustré : maisons blanches de Tunis à gauche, Rayen qui salue depuis un pont sur la mer, puis les toits de Paris à droite', 'Illustrated panorama: the white houses of Tunis on the left, Rayen waving from a bridge over the sea, then the rooftops of Paris on the right')} />
           <div className="stops">
             {stations.map((s, i) => (
               <Link key={s.year} data-i={i} className={i === 6 ? 'now' : ''} style={i === 4 ? { gridColumn: 6 } : undefined}
@@ -281,7 +281,7 @@ export function About({ route, lang }: Props) {
       <Hero tone="" crop="tunis" title={t('Rendre visible ce qui est déjà là', 'Making the hidden visible')} />
       <div>
         <div className="wrap band grid gap-10 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-16">
-          <Portrait lang={lang} className="w-[230px] md:w-full md:max-w-[350px]" />
+          <Portrait lang={lang} className="w-[150px] md:w-full md:max-w-[250px]" />
           <div className="grid max-w-[62ch] content-start gap-6 text-[clamp(19px,1.8vw,22px)] leading-[1.55]">
             {story.map((p, i) => <p key={p.fr} className={i === 1 ? 'font-title text-[clamp(26px,3vw,38px)] leading-[1.15] font-bold' : ''}>{p[lang]}</p>)}
           </div>
