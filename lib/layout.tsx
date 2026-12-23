@@ -12,8 +12,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ffcf8a' }, { media: '(prefers-color-scheme: dark)', color: '#1c2358' }] }
 
 export function Root({ lang, children }: { lang: Lang; children: ReactNode }) {
+  // The attribute makes a new page open at its top at once; only links inside a page glide.
   return (
-    <html lang={lang}>
+    <html lang={lang} data-scroll-behavior="smooth">
       <body>
         <a className="skip" href="#main">{lang === 'fr' ? 'Aller au contenu' : 'Skip to content'}</a>
         {children}

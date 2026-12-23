@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { articles, profile } from '@/content/profile'
 import type { Lang } from '@/content/types'
 import { href, linkTo, type Route, type View } from '@/lib/routes'
+import { HeaderBar } from './header-bar'
 import { Strip } from './scene'
 
 const menu: { view: View; fr: string; en: string }[] = [
@@ -35,11 +36,11 @@ function Header({ route, lang }: { route: Route; lang: Lang }) {
 
 type Tone = 'noon' | 'late' | 'night' | ''
 
-/** The menu lies over the sky that opens every page, so <main> can hold the whole page. */
+/** The menu lies over the sky that opens every page, then stays at the top of the window. */
 export function Page({ route, lang, tone = '', children }: { route: Route; lang: Lang; tone?: Tone; children: ReactNode }) {
   return (
     <>
-      <div className={`over ${tone}`}><Header route={route} lang={lang} /></div>
+      <HeaderBar tone={tone}><Header route={route} lang={lang} /></HeaderBar>
       <main id="main">{children}</main>
     </>
   )

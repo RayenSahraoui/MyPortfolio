@@ -42,7 +42,7 @@ Tout le texte est dans `content/`, en français et en anglais côte à côte. Il
 | Variable | Rôle | Si elle est vide |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Adresse publique, seulement si elle change | `https://www.rayensahraoui.com` |
-| `RESEND_API_KEY` | Envoi des messages du formulaire (resend.com) | Le formulaire est masqué, l'e-mail reste affiché |
+| `RESEND_API_KEY` | Envoi des messages du formulaire (resend.com) | Le formulaire prépare l'e-mail dans la messagerie du visiteur |
 | `CONTACT_FROM`, `CONTACT_TO` | Expéditeur et destinataire | Valeurs par défaut du code |
 | `NEXT_PUBLIC_GA_ID` | Google Analytics 4 | Aucune mesure, aucun bandeau |
 | `GOOGLE_SITE_VERIFICATION` | Google Search Console | Pas de balise |

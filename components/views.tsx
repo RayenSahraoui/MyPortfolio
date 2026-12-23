@@ -297,20 +297,19 @@ export function About({ route, lang }: Props) {
 
 export function Contact({ route, lang }: Props) {
   const t = say(lang)
-  const form = Boolean(process.env.RESEND_API_KEY || process.env.FORM_PREVIEW)
+  const direct = Boolean(process.env.RESEND_API_KEY || process.env.FORM_PREVIEW)
   return (
     <Page route={route} lang={lang} tone="night">
       <Hero tone="night" crop="paris" title={t('Parlons de la suite', "Let's talk about what's next")}>
         <p className="lead mt-5">{sentence(profile.availability[lang])}</p>
       </Hero>
-      <div className={`wrap band grid items-center gap-14 ${form ? 'md:grid-cols-2 md:gap-20' : 'md:grid-cols-[minmax(0,1fr)_auto]'}`}>
+      <div className="wrap band grid gap-14 md:grid-cols-2 md:gap-20">
         <section><h2>{t('Écrivez-moi', 'Write to me')}</h2>
           <p className="mt-5"><a className="font-title text-[clamp(20px,2.4vw,30px)] font-bold [overflow-wrap:anywhere]" href={`mailto:${profile.email}`} data-track="email">{profile.email}</a></p>
           <p className="mt-5 max-w-[46ch]">{t('Un poste en data ou en IA, une question sur un projet, un entretien à fixer : dites-moi simplement ce qui vous amène.', 'A data or AI role, a question about a project, an interview to schedule: just tell me what brings you here.')}</p>
           <p className="mt-7 flex flex-wrap gap-3"><a className="btn plain" href={profile.linkedin} data-track="linkedin">LinkedIn</a><a className="btn plain" href={profile.github} data-track="github">GitHub</a><a className="btn plain" href={`/cv-rayen-sahraoui-${lang}.pdf`} data-track="cv">CV (PDF)</a></p>
         </section>
-        {form ? <section aria-label={t('Formulaire de contact', 'Contact form')}><ContactForm lang={lang} /></section>
-          : <Portrait lang={lang} className="w-[200px] md:mr-[8vw] md:w-[300px]" />}
+        <section aria-label={t('Formulaire de contact', 'Contact form')}><ContactForm lang={lang} direct={direct} to={profile.email} /></section>
       </div>
     </Page>
   )
@@ -319,12 +318,12 @@ export function Contact({ route, lang }: Props) {
 export function Privacy({ route, lang }: Props) {
   const t = say(lang)
   const stats = Boolean(process.env.NEXT_PUBLIC_GA_ID)
-  const form = Boolean(process.env.RESEND_API_KEY || process.env.FORM_PREVIEW)
+  const direct = Boolean(process.env.RESEND_API_KEY || process.env.FORM_PREVIEW)
   return (
     <Page route={route} lang={lang} tone="noon">
       <Hero tone="noon" crop="sea" title={t('Confidentialité', 'Privacy')} />
       <div className="wrap band grid max-w-[1240px] gap-10">
-        {form && <section><h2>{t('Vos messages', 'Your messages')}</h2><p className="mt-4 max-w-[62ch]">{t("Le formulaire m'envoie votre nom, votre e-mail et votre message, par le service Resend. Ils servent seulement à vous répondre.", 'The form sends me your name, email and message through the Resend service. They are only used to reply to you.')}</p></section>}
+        <section><h2>{t('Vos messages', 'Your messages')}</h2><p className="mt-4 max-w-[62ch]">{direct ? t("Le formulaire m'envoie votre nom, votre e-mail et votre message, par le service Resend. Ils servent seulement à vous répondre.", 'The form sends me your name, email and message through the Resend service. They are only used to reply to you.') : t("Le formulaire prépare un e-mail dans votre propre messagerie. Ce site n'enregistre rien ; je reçois seulement l'e-mail que vous choisissez d'envoyer, et il sert à vous répondre.", 'The form prepares an email in your own mail app. This site stores nothing; I only receive the email you choose to send, and I use it to reply to you.')}</p></section>
         <section><h2>{t('Statistiques', 'Statistics')}</h2>
           <p className="mt-4 max-w-[62ch]">{stats ? t("Google Analytics compte les visites uniquement si vous l'acceptez. Il n'y a pas de publicité.", 'Google Analytics counts visits only if you agree. There is no advertising.') : t("Ce site ne mesure pas vos visites et n'utilise pas de cookies.", 'This site does not track your visits and uses no cookies.')}</p>
           {stats && <p className="mt-5"><ChangeChoice lang={lang} /></p>}</section>

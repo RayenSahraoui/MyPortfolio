@@ -32,7 +32,8 @@ L'INP se mesure seulement avec de vrais visiteurs. Le temps de blocage, qui en d
 - CV sur deux pages, ramené à une.
 - Adresse provisoire de Vercel dans le plan du site, remplacée par www.rayensahraoui.com.
 - Titres du parcours sous le bas de l'écran sur ordinateur portable.
-- Moitié droite de la page Contact vide sans formulaire.
+- Moitié droite de la page Contact vide sans formulaire : le formulaire est maintenant toujours affiché.
+- Menu qui disparaissait au défilement : il reste visible, et les titres visés par un lien ne passent plus dessous.
 
 ## Pas encore vérifié
 

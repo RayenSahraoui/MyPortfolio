@@ -40,7 +40,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 92px; }
   body { background: var(--paper); color: var(--ink); font: 17px/1.6 var(--font-sans); overflow-x: clip; }
   h1, h2, h3, h4 { font-family: var(--font-title); font-weight: 800; letter-spacing: -0.02em; line-height: 1.06; text-wrap: balance; }
   h1 { font-size: clamp(42px, 6.6vw, 88px); line-height: 0.98; letter-spacing: -0.03em; }
@@ -64,11 +64,13 @@
   .more { font-weight: 700; } .more:hover { text-decoration-thickness: 3px; }
 
   .sky { background: linear-gradient(90deg, var(--sky1), var(--sky2) 48%, var(--sky3)); color: var(--onsky); position: relative; overflow: clip; }
-  .over { position: absolute; inset: 0 0 auto; z-index: 5; color: var(--onsky); }
+  .over { position: fixed; inset: 0 0 auto; z-index: 10; background: linear-gradient(90deg, var(--sky1), var(--sky2) 48%, var(--sky3)); color: var(--onsky); }
+  .over[data-moved] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 var(--rule); }
+  .over[data-moved] .top { padding-block: 8px; } .over[data-moved] .top details nav { top: 66px; border: 1px solid var(--rule); }
   main > .sky:first-child { padding-top: 76px; }
-  .sky.noon { --sky1: light-dark(#a9dcea, #18245a); --sky2: light-dark(#d5ecec, #233672); --sky3: light-dark(#ffe6bd, #3f4a86); }
-  .sky.late { --sky1: light-dark(#ffe0a3, #2a2560); --sky2: light-dark(#ffc6a8, #4a3271); --sky3: light-dark(#f3a9b0, #6b3f74); }
-  .sky.night { --sky1: #141a45; --sky2: #2b2a66; --sky3: #54407f; }
+  .sky.noon, .over.noon { --sky1: light-dark(#a9dcea, #18245a); --sky2: light-dark(#d5ecec, #233672); --sky3: light-dark(#ffe6bd, #3f4a86); }
+  .sky.late, .over.late { --sky1: light-dark(#ffe0a3, #2a2560); --sky2: light-dark(#ffc6a8, #4a3271); --sky3: light-dark(#f3a9b0, #6b3f74); }
+  .sky.night, .over.night { --sky1: #141a45; --sky2: #2b2a66; --sky3: #54407f; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .sky .btn.main { background: var(--gold); color: var(--navy); } }
   :root[data-theme='dark'] .sky .btn.main { background: var(--gold); color: var(--navy); }
 
@@ -167,4 +169,4 @@
   html { scroll-behavior: auto; }
   .tram, .btn, .card .picture { transition: none; }
 }
-@media print { .top, .strip, .consent, .cta-end { display: none; } }
+@media print { .over, .strip, .consent, .cta-end { display: none; } }
