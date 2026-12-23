@@ -2,8 +2,8 @@ import { articles } from '@/content/profile'
 import { projects } from '@/content/projects'
 import type { Lang, T } from '@/content/types'
 
-/** The public address, used by search engines and shared links. */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://rayensahraoui.com').replace(/\/$/, '')
+/** The public address, used by search engines and shared links. Vercel sends rayensahraoui.com to www. */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.rayensahraoui.com').replace(/\/$/, '')
 
 export type View = 'home' | 'projects' | 'expertise' | 'journey' | 'about' | 'contact' | 'privacy' | 'articles' | 'study' | 'article'
 export type Route = { view: View; path: T; title: T; description: T; id?: string }

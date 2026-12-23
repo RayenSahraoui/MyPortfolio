@@ -30,7 +30,7 @@ L'INP se mesure seulement avec de vrais visiteurs. Le temps de blocage, qui en d
 - Nom du bouton de langue différent du texte affiché.
 - Cassure dans le ciel de l'accueil sur mobile.
 - CV sur deux pages, ramené à une.
-- Adresse provisoire de Vercel dans le plan du site, remplacée par rayensahraoui.com.
+- Adresse provisoire de Vercel dans le plan du site, remplacée par www.rayensahraoui.com.
 - Titres du parcours sous le bas de l'écran sur ordinateur portable.
 - Moitié droite de la page Contact vide sans formulaire.
 
