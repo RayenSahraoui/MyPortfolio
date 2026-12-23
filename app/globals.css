@@ -82,7 +82,10 @@
   .top .lang { border: 2px solid currentColor; border-radius: 12px; padding: 0 12px; }
   .top details { display: none; }
 
-  .portrait { height: auto; border-radius: 50%; background: var(--sun); }
+  .portrait { height: auto; aspect-ratio: 1; flex: none; }
+  .portrait .arm { transform-origin: 324px 344px; animation: wave 1.1s ease-in-out 0.6s 3; } .portrait:hover .arm { animation-name: wave-again; }
+  @keyframes wave { 25% { transform: rotate(-9deg); } 75% { transform: rotate(8deg); } }
+  @keyframes wave-again { 25% { transform: rotate(-9deg); } 75% { transform: rotate(8deg); } }
 
   .strip { display: block; width: 100%; height: clamp(190px, 25vw, 340px); overflow: visible; }
   .front { position: relative; z-index: 2; }
@@ -167,6 +170,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .tram, .btn, .card .picture { transition: none; }
+  .tram, .btn, .card .picture { transition: none; } .portrait .arm, .portrait:hover .arm { animation: none; }
 }
 @media print { .over, .strip, .consent, .cta-end { display: none; } }

@@ -23,8 +23,7 @@ Tout le texte est dans `content/`, en français et en anglais côte à côte. Il
 | Présentation, résultats, expertises, méthode, compétences | `content/profile.ts` |
 | Projets et études de cas | `content/projects.ts` |
 | Expériences, diplômes et arrêts du panorama | `content/journey.ts` |
-| Photo du site | `public/rayen-sahraoui.webp` (carrée, sans fond, 720 pixels ou plus) |
-| Photo pour Google | `public/rayen-sahraoui.jpg` (la même, avec un fond uni) |
+| Portrait en robot | `lib/robot.ts` (dessin), et `public/rayen-sahraoui-robot.png` pour Google |
 
 - **Témoignages, certifications, distinctions, articles** : les listes sont vides dans `content/profile.ts`. La section apparaît sur le site dès que la liste contient un élément.
 - **Projets professionnels et académiques** : le champ `family` (`work` ou `school`) place le projet d'un côté ou de l'autre. Chaque projet a sa page.

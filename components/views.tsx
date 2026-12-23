@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { articles, awards, certifications, expertises, method, profile, results, skills, story, testimonials } from '@/content/profile'
 import { journey, stations } from '@/content/journey'
@@ -7,6 +6,7 @@ import { pick, type Credential, type Lang, type Project, type T, type Tag } from
 import { linkTo, type Route } from '@/lib/routes'
 import { ChangeChoice } from './analytics'
 import { ContactForm } from './contact-form'
+import { robot } from '@/lib/robot'
 import { stopX } from '@/lib/scene'
 import { Panorama, Picture } from './scene'
 import { Hero, Invitation, Page } from './shell'
@@ -17,9 +17,12 @@ const say = (lang: Lang) => (fr: string, en: string) => (lang === 'fr' ? fr : en
 const figure = (value: string, lang: Lang) => (lang === 'en' ? value.replace(/\s%/, '%') : value)
 const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`)
 
-/** The photo has no background of its own: the disc behind it is the sun of the page. */
+/** The robot drawn from the photo. Its disc is the sun of the page. */
 function Portrait({ lang, className }: { lang: Lang; className: string }) {
-  return <Image src="/rayen-sahraoui.webp" alt={say(lang)('Portrait de Rayen Sahraoui', 'Portrait of Rayen Sahraoui')} width={360} height={360} className={`portrait ${className}`} priority />
+  return (
+    <svg viewBox="0 0 400 400" role="img" aria-label={say(lang)('Rayen Sahraoui dessiné en robot, qui salue de la main', 'Rayen Sahraoui drawn as a robot, waving hello')}
+      className={`portrait ${className}`} dangerouslySetInnerHTML={{ __html: robot }} />
+  )
 }
 
 function StudyCard({ project: p, lang }: { project: Project; lang: Lang }) {

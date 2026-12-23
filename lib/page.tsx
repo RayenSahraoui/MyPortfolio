@@ -17,7 +17,7 @@ const url = (path: string) => (path === '/' ? siteUrl : siteUrl + path)
 function structuredData(route: Route, lang: Lang) {
   const person = {
     '@type': 'Person', '@id': `${siteUrl}/#person`, name: profile.name, jobTitle: profile.job, description: profile.promise[lang], url: siteUrl,
-    image: `${siteUrl}/rayen-sahraoui.jpg`, email: `mailto:${profile.email}`, sameAs: [profile.linkedin, profile.github],
+    image: `${siteUrl}/rayen-sahraoui-robot.png`, email: `mailto:${profile.email}`, sameAs: [profile.linkedin, profile.github],
     address: { '@type': 'PostalAddress', addressLocality: 'Paris', addressCountry: 'FR' },
     alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'ESPRIT' }],
     knowsAbout: ['Large language models', 'Retrieval-augmented generation', 'Data engineering', 'Machine learning', 'Finance'],
