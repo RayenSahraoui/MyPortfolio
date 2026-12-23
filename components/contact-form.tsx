@@ -15,6 +15,7 @@ const text = {
 export function ContactForm({ lang, direct, to }: { lang: Lang; direct: boolean; to: string }) {
   const t = text[lang]
   const opened = useRef(0)
+  const [code, setCode] = useState('')
   const [state, setState] = useState<'idle' | 'sending' | 'ok' | 'fail' | 'opened'>('idle')
   const [problems, setProblems] = useState<Problems>({})
 
@@ -45,11 +46,16 @@ export function ContactForm({ lang, direct, to }: { lang: Lang; direct: boolean;
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...message, website: value('website'), seconds: (Date.now() - opened.current) / 1000 }),
       })
-      if (!response.ok) throw new Error(String(response.status))
+      if (!response.ok) {
+        const { error } = await response.json().catch(() => ({}))
+        setCode(typeof error === 'string' && /^R\d+$/.test(error) ? error : String(response.status))
+        return setState('fail')
+      }
       form.reset()
       setState('ok')
       track('contact_sent')
     } catch {
+      setCode('')
       setState('fail')
     }
   }
@@ -73,7 +79,7 @@ export function ContactForm({ lang, direct, to }: { lang: Lang; direct: boolean;
       {field('message', 'area', 'off')}
       <div className="trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <div><button className="btn warm" type="submit" disabled={state === 'sending'}>{state === 'sending' ? t.sending : direct ? t.send : t.open}</button></div>
-      <p role="status" className="font-semibold">{state === 'ok' ? t.ok : state === 'fail' ? t.fail : state === 'opened' ? t.opened : ''}</p>
+      <p role="status" className="font-semibold">{state === 'ok' ? t.ok : state === 'fail' ? t.fail + (code && ` (${code})`) : state === 'opened' ? t.opened : ''}</p>
     </form>
   )
 }

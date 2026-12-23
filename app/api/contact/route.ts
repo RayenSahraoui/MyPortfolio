@@ -17,7 +17,7 @@ function tooMany(ip: string): boolean {
 const reply = (status: number, error?: string) => Response.json(error ? { error } : { ok: true }, { status })
 
 export async function POST(request: Request) {
-  const key = process.env.RESEND_API_KEY
+  const key = process.env.RESEND_API_KEY?.trim() // a pasted key often brings a space or a line break
   if (!key) return reply(503, 'not_configured')
 
   let body: Record<string, unknown>
@@ -40,10 +40,10 @@ export async function POST(request: Request) {
   try {
     const sent = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'User-Agent': 'portfolio-contact/1.0' },
       body: JSON.stringify({
-        from: process.env.CONTACT_FROM || 'Portfolio <onboarding@resend.dev>',
-        to: [process.env.CONTACT_TO || profile.email],
+        from: process.env.CONTACT_FROM?.trim() || 'Portfolio <onboarding@resend.dev>',
+        to: [process.env.CONTACT_TO?.trim() || profile.email],
         reply_to: message.email,
         subject: `Portfolio : message de ${message.name.replace(/[\r\n]+/g, ' ')}`,
         text: `${message.message}\n\n${message.name}\n${message.email}`,
@@ -51,12 +51,13 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(10_000),
     })
     if (!sent.ok) {
-      console.error('Resend refused the message', sent.status)
-      return reply(502, 'not_sent')
+      // 401: wrong key. 403: the Resend account may not write to this address, or the sender's domain is not verified.
+      console.error('Resend refused the message', sent.status, await sent.text())
+      return reply(502, `R${sent.status}`)
     }
   } catch (error) {
     console.error('Resend could not be reached', error)
-    return reply(502, 'not_sent')
+    return reply(502, 'R0')
   }
   return reply(200)
 }
