@@ -1,14 +1,14 @@
 /* Rayen drawn head to toe, waving: his hair, beard, brows and burgundy polo. It replaces the photo.
    The colours are fixed because the figure looks the same by day and by night. */
-const skin = '#e3a880', skinShade = '#c68a62', hair = '#1c2038', hairLight = '#3a4168', beard = '#262a44'
+const skin = '#f5d0b5', skinShade = '#dda586', blush = '#f0a08c', hair = '#1c2038', hairLight = '#3a4168', beard = '#2b2f4b'
 const polo = '#8a2340', poloShade = '#651630', chino = '#e9d3ad', chinoShade = '#cbb086', shoe = '#eef1f8', shoeShade = '#c9d0e2', navy = '#1b2450'
 
 const stroke = (d: string, color: string, width: number) =>
   `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`
 
 const eye = (x: number) =>
-  `<path d="M${x - 17} 187q17-15 34 0q-17 12-34 0z" fill="#fff"/><circle cx="${x}" cy="186" r="8" fill="${hair}"/><circle cx="${x + 2.5}" cy="183" r="2.2" fill="#fff"/>` +
-  stroke(`M${x - 18} 187q18-17 36 0`, hair, 4)
+  `<path d="M${x - 16} 189q3-16 16-16t16 16q-6 9-16 9t-16-9z" fill="#fff"/><circle cx="${x}" cy="185.5" r="12" fill="#4a2c22"/><circle cx="${x}" cy="185.5" r="7" fill="${hair}"/><circle cx="${x + 4}" cy="181.5" r="3.6" fill="#fff"/><circle cx="${x - 4}" cy="190" r="1.8" fill="#fff"/>` +
+  stroke(`M${x - 18} 188q4-15 18-15t18 15`, hair, 4.5)
 
 const ear = (x: number, side: 1 | -1) =>
   `<ellipse cx="${x}" cy="200" rx="12" ry="21" fill="${skin}"/>` + stroke(`M${x + side * 3} 190q${side * -6} 9 0 20`, skinShade, 3)
@@ -37,16 +37,17 @@ const torso =
 
 const head =
   ear(99, -1) + ear(257, 1) +
-  `<path d="M102 150q0-60 76-60t76 60v62q0 34-24 58q-24 24-52 24t-52-24q-24-24-24-58z" fill="${skin}"/>` +
+  `<path d="M103 150q0-60 75-60t75 60v56q0 36-25 62q-23 24-50 24t-50-24q-25-26-25-62z" fill="${skin}"/>` +
+  `<ellipse cx="130" cy="214" rx="15" ry="9" fill="${blush}" opacity="0.5"/><ellipse cx="226" cy="214" rx="15" ry="9" fill="${blush}" opacity="0.5"/>` +
   // beard, moustache and smile
-  `<path d="M102 186q3 34 14 48q12 14 26 9q4-17 36-17q32 0 36 17q14 5 26-9q11-14 14-48v26q0 34-24 58q-24 24-52 24t-52-24q-24-24-24-58z" fill="${beard}"/>` +
-  `<path d="M150 246q28-15 56 0q-3 21-28 21t-28-21z" fill="${skin}"/><path d="M171 262h14l-3 14h-8z" fill="${beard}"/>` +
-  `<path d="M153 243q12-3 25 0q13-3 25 0q-7 15-25 15t-25-15z" fill="#c9776a"/>` + stroke('M151 242q27 10 54 0', '#7c3d3d', 2.6) +
-  stroke('M174 184q-3 18-9 24q5 6 13 6t13-6', skinShade, 4) +
+  `<path d="M103 188q3 36 16 50q11 11 24 6q9-14 35-14t35 14q13 5 24-6q13-14 16-50v18q0 36-25 62q-23 24-50 24t-50-24q-25-26-25-62z" fill="${beard}"/>` +
+  `<path d="M149 246q29-13 58 0q-3 25-29 25t-29-25z" fill="${skin}"/>` +
+  `<path d="M155 246q23 6 46 0q-4 17-23 17t-23-17z" fill="#8c3b41"/><path d="M158 247.500q20 4 40 0q-2 6-6 7q-14 3-28 0q-4-1-6-7z" fill="#fff"/>` + stroke('M153 245q25 7 50 0', '#8c4a44', 2.4) +
+  stroke('M171 211q7 6 14 0', skinShade, 4) +
   eye(145) + eye(211) +
-  `<path d="M119 167q21-18 44-7l-1 9q-22-7-43-2z" fill="${hair}"/><path d="M237 167q-21-18-44-7l1 9q22-7 43-2z" fill="${hair}"/>` +
-  `<path d="M100 184q-13-42-2-74q9-35 40-45q24-14 56-7q34 0 50 28q20 26 12 62q-1 22-5 36q-7-14-8-34q-7-19-23-28q-36 6-68-3q-26 8-35 25q-8 14-9 40z" fill="${hair}"/>` +
-  stroke('M128 90q20-20 50-17M150 104q32-14 62-6M200 72q24 4 34 22M112 118q4-14 12-20', hairLight, 5)
+  stroke('M125 162q18-12 37-4M231 162q-18-12-37-4', hair, 7) +
+  `<path d="M102 190q-14-36-5-72q7-40 44-50q26-20 62-12q32 4 46 34q18 26 9 62q-1 22-5 38q-8-18-9-38q-5-18-20-30q-28 9-58 3q-22-4-32-2q-14 10-20 28q-10 14-12 39z" fill="${hair}"/>` +
+  stroke('M124 102q14-24 44-24M142 112q20-22 58-18M206 74q26 6 34 30', hairLight, 5)
 
 /** 320 wide and 634 high, from 56 46. The feet stand at 674. */
 export const avatarBox = '56 46 320 634'
